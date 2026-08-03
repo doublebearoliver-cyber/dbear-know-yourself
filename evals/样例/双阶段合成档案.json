@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "profile-synthetic-eval",
+  "created_at": "2026-07-27T00:00:00+00:00",
+  "updated_at": "2026-07-27T00:00:00+00:00",
+  "language": "zh-CN",
+  "consent": {
+    "persistent_storage": false,
+    "consented_at": null,
+    "scope": "合成评测",
+    "notes": "完全由合成数据构成，不对应任何真实用户。"
+  },
+  "current_focus": {
+    "goal": "未来四周完成一个主项目的付费验证",
+    "domain": "个人项目",
+    "decision_context": "在保留探索空间的同时减少无规则项目切换"
+  },
+  "model_status": {
+    "diagnosis_readiness": "ready",
+    "diagnosis_completed_at": "2026-07-27T00:00:00+00:00",
+    "intervention_started_at": "2026-07-27T00:00:00+00:00",
+    "next_review_at": "2026-08-24"
+  },
+  "claims": [
+    {
+      "id": "claim-001",
+      "category": "behavior_pattern",
+      "statement": "在个人项目进入高不确定验证阶段时，用户会重复启动边界更清晰的新项目。",
+      "scope": "过去六个月的个人项目",
+      "status": "supported",
+      "confidence": 0.78,
+      "stability": "contextual",
+      "supporting_evidence_ids": [
+        "evidence-001"
+      ],
+      "counter_evidence_ids": [],
+      "alternative_explanations": [
+        "部分主项目可能本来就不值得继续"
+      ],
+      "caveats": [
+        "不能泛化到组织内边界清楚的项目"
+      ],
+      "practical_implications": [
+        "需要项目进入、替换与退出规则"
+      ],
+      "first_observed_at": "2026-07-27",
+      "last_updated_at": "2026-07-27"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence-001",
+      "level": "E5",
+      "type": "repeated_behavior",
+      "summary": "过去六个月四次在主项目进入验证阶段后启动新项目。",
+      "reliability": 0.82,
+      "context": "个人项目",
+      "observed_at": "过去六个月",
+      "source": "合成用户叙述",
+      "supports_claim_ids": [
+        "claim-001"
+      ],
+      "challenges_claim_ids": [],
+      "supports_strength_ids": [],
+      "challenges_strength_ids": [],
+      "supports_blind_spot_ids": [
+        "blind-001"
+      ],
+      "challenges_blind_spot_ids": []
+    },
+    {
+      "id": "evidence-002",
+      "level": "E6",
+      "type": "observed_outcome",
+      "summary": "三次因为资源分散而错过原定用户访谈。",
+      "reliability": 0.88,
+      "context": "个人项目资源分配",
+      "observed_at": "过去六个月",
+      "source": "合成结果记录",
+      "supports_claim_ids": [],
+      "challenges_claim_ids": [],
+      "supports_strength_ids": [],
+      "challenges_strength_ids": [],
+      "supports_blind_spot_ids": [
+        "blind-001"
+      ],
+      "challenges_blind_spot_ids": []
+    },
+    {
+      "id": "evidence-003",
+      "level": "E6",
+      "type": "observed_outcome",
+      "summary": "在边界明确的组织环境中连续完成三个复杂项目交付。",
+      "reliability": 0.9,
+      "context": "组织内产品项目",
+      "observed_at": "过去两年",
+      "source": "合成交付记录",
+      "supports_claim_ids": [],
+      "challenges_claim_ids": [],
+      "supports_strength_ids": [
+        "strength-001"
+      ],
+      "challenges_strength_ids": [],
+      "supports_blind_spot_ids": [],
+      "challenges_blind_spot_ids": []
+    }
+  ],
+  "strengths": [
+    {
+      "id": "strength-001",
+      "category": "problem_structuring",
+      "statement": "能够在边界明确时拆解复杂问题并推进交付。",
+      "scope": "组织内或目标清晰的建设型项目",
+      "proof_level": "proven",
+      "status": "supported",
+      "confidence": 0.84,
+      "supporting_evidence_ids": [
+        "evidence-003"
+      ],
+      "counter_evidence_ids": [],
+      "limitations": [
+        "不能证明独立获客、定价和商业验证能力"
+      ],
+      "leverage_options": [
+        "把用户验证拆成固定名单、话术和检查点"
+      ]
+    }
+  ],
+  "blind_spots": [
+    {
+      "id": "blind-001",
+      "title": "把新机会线索当成值得正式投入的证据",
+      "hypothesis": "缺少项目进入与替换规则，使探索持续侵占主项目验证。",
+      "scope": "过去六个月的个人项目",
+      "mechanism_category": "process_defect",
+      "status": "supported",
+      "confidence": 0.76,
+      "severity": "high",
+      "priority": "now",
+      "supporting_evidence_ids": [
+        "evidence-001",
+        "evidence-002"
+      ],
+      "counter_evidence_ids": [],
+      "alternative_explanations": [
+        "主项目可能缺少真实需求",
+        "用户可能缺少用户验证方法",
+        "高不确定反馈的即时奖励低于系统设计"
+      ],
+      "manifestations": [
+        "新项目在系统设计阶段快速推进",
+        "原项目的用户访谈被推迟"
+      ],
+      "impact": "分散资源并延迟付费验证。",
+      "validation_experiment": "设置四周探索配额和项目进入门槛，观察用户访谈是否恢复。",
+      "user_position": "accepted"
+    }
+  ],
+  "contradictions": [],
+  "interventions": [
+    {
+      "id": "intervention-001",
+      "blind_spot_id": "blind-001",
+      "objective": "在保留探索空间的同时完成主项目付费验证。",
+      "strategy_type": "process_rule",
+      "mechanism_hypothesis": "明确配额和进入门槛可以减少无规则切换。",
+      "alternative_explanations": [
+        "如果仍无法行动，可能存在验证能力或情境性回避"
+      ],
+      "actions": [
+        "每周完成五次目标用户接触",
+        "探索每周最多两小时",
+        "新方向获得三次有效反馈前不得替换主项目"
+      ],
+      "stop_or_reduce": [
+        "停止为未验证方向搭建完整系统"
+      ],
+      "cadence": "每周执行并在周五复盘",
+      "time_budget": "主项目验证每周五小时，探索每周两小时",
+      "start_date": "2026-07-27",
+      "review_date": "2026-08-24",
+      "minimum_version": "两次用户接触、一次有效访谈和十五分钟周复盘",
+      "leading_metrics": [
+        "每周目标用户接触数",
+        "每周有效访谈数",
+        "探索时间是否超额"
+      ],
+      "outcome_metrics": [
+        "是否发出付费测试",
+        "是否获得付费、预付或明确拒绝理由"
+      ],
+      "continue_condition": "连续两周完成访谈并获得新的需求或付费证据。",
+      "adjust_condition": "接触发生但访谈转化低时调整名单或话术。",
+      "stop_condition": "完成至少八次有效访谈后仍没有问题强度或付费意愿。",
+      "support_or_owner": "用户本人；必要时由同伴进行周五复盘提醒",
+      "status": "active",
+      "result": null
+    }
+  ],
+  "open_questions": [
+    "在路径完全明确后，用户是否仍会优先系统设计？"
+  ],
+  "session_summaries": [
+    {
+      "session_id": "session-synthetic-001",
+      "date": "2026-07-27",
+      "focus": "多项目切换与付费验证",
+      "new_evidence_ids": [
+        "evidence-001",
+        "evidence-002",
+        "evidence-003"
+      ],
+      "updated_claim_ids": [
+        "claim-001"
+      ],
+      "updated_strength_ids": [
+        "strength-001"
+      ],
+      "updated_blind_spot_ids": [
+        "blind-001"
+      ],
+      "updated_intervention_ids": [
+        "intervention-001"
+      ],
+      "summary": "形成可修正诊断，并建立四周流程干预。"
+    }
+  ]
+}

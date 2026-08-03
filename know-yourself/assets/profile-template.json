@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "replace-with-profile-id",
+  "created_at": "",
+  "updated_at": "",
+  "language": "zh-CN",
+  "consent": {
+    "persistent_storage": false,
+    "consented_at": null,
+    "scope": "",
+    "notes": "默认不持久化；只有用户明确同意后才保存真实个人内容。"
+  },
+  "current_focus": {
+    "goal": "",
+    "domain": "",
+    "decision_context": ""
+  },
+  "model_status": {
+    "diagnosis_readiness": "not_ready",
+    "diagnosis_completed_at": null,
+    "intervention_started_at": null,
+    "next_review_at": null
+  },
+  "claims": [],
+  "evidence": [],
+  "strengths": [],
+  "blind_spots": [],
+  "contradictions": [],
+  "interventions": [],
+  "open_questions": [],
+  "session_summaries": []
+}
