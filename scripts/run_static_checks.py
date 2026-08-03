@@ -137,6 +137,43 @@ def check_skill() -> None:
         if expected not in body:
             fail(f"SKILL.md missing dual-entry contract: {expected}")
 
+    regression_guards = {
+        SKILL_DIR / "SKILL.md": [
+            "未回答、未提供",
+            "唯一变量、已经排除",
+            "默认“尚无结论”",
+            "临时目录、缓存、草稿、报告、中间产物",
+        ],
+        SKILL_DIR / "references" / "evidence-and-calibration.md": [
+            "来源忠实与结果边界",
+            "天然对照实验",
+            "单次外部中断",
+        ],
+        SKILL_DIR / "references" / "stage-2-intervention.md": [
+            "剩余阻力",
+            "分回合运行",
+            "总和不得超过用户上限",
+            "默认结论为“尚无结论”",
+        ],
+        SKILL_DIR / "references" / "safety-and-privacy.md": [
+            "临时目录、缓存、草稿报告和中间产物",
+            "无能、借口、病根、乱出去",
+        ],
+        SKILL_DIR / "assets" / "diagnosis-report-template.md": [
+            "事实口径",
+            "样本分母与未决样本",
+        ],
+        SKILL_DIR / "assets" / "intervention-plan-template.md": [
+            "本轮唯一主动改变的关键变量",
+            "必须输出“尚无结论”的情况",
+        ],
+    }
+    for path, expected_phrases in regression_guards.items():
+        guard_text = path.read_text(encoding="utf-8")
+        for expected in expected_phrases:
+            if expected not in guard_text:
+                fail(f"cross-model regression guard missing in {path}: {expected}")
+
     for path in SKILL_DIR.rglob("*"):
         if not path.is_file():
             continue
@@ -169,6 +206,21 @@ def check_json_and_evals() -> None:
         fail("profile template version must be 1.0.0")
     if len(cases) < 28:
         fail("behavior eval set must contain at least 28 cases")
+    case_ids = {case.get("id") for case in cases}
+    required_regression_cases = {
+        "behavior-29",
+        "behavior-30",
+        "behavior-31",
+        "behavior-32",
+        "behavior-33",
+        "behavior-34",
+        "behavior-35",
+    }
+    if not required_regression_cases <= case_ids:
+        fail(
+            "behavior eval set missing cross-model regression cases: "
+            f"{sorted(required_regression_cases - case_ids)}"
+        )
     required_case_fields = {"id", "title", "stage", "input", "must", "must_not"}
     for case in cases:
         if set(case) != required_case_fields:
