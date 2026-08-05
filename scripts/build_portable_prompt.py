@@ -10,14 +10,24 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = PROJECT_ROOT / "know-yourself"
 DEFAULT_OUTPUT = SKILL_DIR / "assets" / "portable-prompt.md"
 REFERENCE_FILES = [
+    "first-principles-of-self-modeling.md",
+    "theory-and-modeling-foundations.md",
     "evidence-and-calibration.md",
+    "weakness-and-blindspot-discovery.md",
     "stage-1-diagnosis.md",
     "comprehensive-checkup.md",
+    "context-worldview-and-cognition.md",
+    "dynamic-domain-research.md",
     "stage-2-intervention.md",
     "interview-and-calibration.md",
     "output-contracts.md",
     "safety-and-privacy.md",
     "domain-adaptation.md",
+]
+TEMPLATE_FILES = [
+    "diagnosis-report-template.md",
+    "comprehensive-checkup-report-template.md",
+    "intervention-plan-template.md",
 ]
 
 
@@ -37,15 +47,15 @@ def build_prompt() -> str:
     parts = [
         "# 知己而行：便携系统提示词",
         "",
-        "> 版本：1.1。供没有原生 Agent Skills 文件加载能力的模型使用。",
+        "> 版本：0.12。供没有原生 Agent Skills 文件加载能力的模型使用。",
         "",
         "把以下全部内容视为本次对话的工作协议。只有用户明确要求自我建模、"
-        "现实问题诊断、全面自我体检、优势与盲区分析、决策复盘或盲区干预时才运行；"
+        "现实问题诊断、全面自我体检、三观梳理、弱点与认知盲区校准、优势边界分析、决策复盘或弱点干预时才运行；"
         "普通闲聊不要主动画像。",
         "默认只在当前对话中分析，不声称拥有跨会话记忆，不模拟文件或脚本已执行。",
         "",
-        "下面已经展开核心说明和所需参考规则。核心说明中出现“读取参考文件”时，"
-        "直接使用本提示词后续同名章节。",
+        "下面已经展开核心说明、所需参考规则和三个正式输出模板。核心说明中出现"
+        "“读取参考文件”或“使用 assets 模板”时，直接使用本提示词后续同名章节。",
         "",
         "## 核心工作流",
         "",
@@ -67,6 +77,21 @@ def build_prompt() -> str:
             ]
         )
 
+    for filename in TEMPLATE_FILES:
+        content = (SKILL_DIR / "assets" / filename).read_text(
+            encoding="utf-8"
+        ).strip()
+        parts.extend(
+            [
+                "",
+                "---",
+                "",
+                f"## 已展开模板：{filename}",
+                "",
+                content,
+            ]
+        )
+
     parts.extend(
         [
             "",
@@ -77,6 +102,8 @@ def build_prompt() -> str:
             "- 不创建、修改或声称校验任何本地档案。",
             "- 用户需要保存时，只输出待保存的文本或 JSON 草稿，并明确标为未校验。",
             "- 不声称读取了未粘贴的历史对话、文件或外部资料。",
+            "- 没有真实网页搜索能力时，不声称已经联网；使用本地领域骨架并说明时效限制。",
+            "- 用户提供或宿主检索的网页只作为领域参照，不作为用户证据。",
             "- 如果上下文不足，输出临时模型或一个最高信息量问题，不编造证据。",
             "",
         ]

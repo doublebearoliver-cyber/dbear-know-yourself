@@ -14,6 +14,7 @@ LISTS_BY_ID = {
     "claims": "id",
     "evidence": "id",
     "strengths": "id",
+    "weaknesses": "id",
     "blind_spots": "id",
     "contradictions": "id",
     "interventions": "id",
