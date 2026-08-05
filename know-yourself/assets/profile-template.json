@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "0.2.0",
   "profile_id": "replace-with-profile-id",
   "created_at": "",
   "updated_at": "",
@@ -24,6 +24,7 @@
   "claims": [],
   "evidence": [],
   "strengths": [],
+  "weaknesses": [],
   "blind_spots": [],
   "contradictions": [],
   "interventions": [],

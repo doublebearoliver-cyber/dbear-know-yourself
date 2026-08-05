@@ -13,6 +13,7 @@ ID_KEYS = {
     "claims": "id",
     "evidence": "id",
     "strengths": "id",
+    "weaknesses": "id",
     "blind_spots": "id",
     "contradictions": "id",
     "interventions": "id",
@@ -104,6 +105,7 @@ def main() -> int:
     claims = indexes["claims"]
     evidence = indexes["evidence"]
     strengths = indexes["strengths"]
+    weaknesses = indexes["weaknesses"]
     blind_spots = indexes["blind_spots"]
     interventions = indexes["interventions"]
 
@@ -155,6 +157,19 @@ def main() -> int:
         )
 
     for blind_id, blind in blind_spots.items():
+        weakness_id = blind.get("weakness_id")
+        weakness = weaknesses.get(weakness_id)
+        if weakness is None:
+            issues.append(
+                f"blind spot {blind_id}: missing weakness reference {weakness_id}"
+            )
+        elif (
+            blind.get("status") not in {"rejected", "retired"}
+            and weakness.get("blind_spot_status") not in {"confirmed", "candidate"}
+        ):
+            issues.append(
+                f"blind spot {blind_id}: linked weakness is not marked as a blind spot"
+            )
         supporting = blind.get("supporting_evidence_ids", [])
         counter = blind.get("counter_evidence_ids", [])
         if blind.get("status") in ACTIVE and not supporting:
@@ -185,6 +200,36 @@ def main() -> int:
             issues,
         )
 
+    for weakness_id, weakness in weaknesses.items():
+        supporting = weakness.get("supporting_evidence_ids", [])
+        counter = weakness.get("counter_evidence_ids", [])
+        if weakness.get("status") in ACTIVE and not supporting:
+            issues.append(f"weakness {weakness_id}: active item has no supporting evidence")
+        if not weakness.get("alternative_explanations"):
+            issues.append(f"weakness {weakness_id}: no alternative explanation")
+        check_reference_list(
+            f"weakness {weakness_id}",
+            supporting + counter,
+            evidence,
+            "evidence",
+            issues,
+        )
+        check_reciprocal(
+            "weakness",
+            weakness_id,
+            supporting,
+            evidence,
+            "supports_weakness_ids",
+            issues,
+        )
+        check_reciprocal(
+            "weakness",
+            weakness_id,
+            counter,
+            evidence,
+            "challenges_weakness_ids",
+            issues,
+        )
     for evidence_id, item in evidence.items():
         mappings = [
             ("supports_claim_ids", claims, "claim", "supporting_evidence_ids"),
@@ -199,6 +244,18 @@ def main() -> int:
                 "challenges_strength_ids",
                 strengths,
                 "strength",
+                "counter_evidence_ids",
+            ),
+            (
+                "supports_weakness_ids",
+                weaknesses,
+                "weakness",
+                "supporting_evidence_ids",
+            ),
+            (
+                "challenges_weakness_ids",
+                weaknesses,
+                "weakness",
                 "counter_evidence_ids",
             ),
             (
@@ -241,13 +298,42 @@ def main() -> int:
         )
 
     for intervention_id, intervention in interventions.items():
+        weakness_id = intervention.get("weakness_id")
         blind_id = intervention.get("blind_spot_id")
-        blind = blind_spots.get(blind_id)
-        if blind is None:
+        weakness = weaknesses.get(weakness_id) if weakness_id else None
+        blind = blind_spots.get(blind_id) if blind_id else None
+        if weakness_id and weakness is None:
+            issues.append(
+                f"intervention {intervention_id}: missing weakness reference {weakness_id}"
+            )
+        if blind_id and blind is None:
             issues.append(
                 f"intervention {intervention_id}: missing blind spot reference {blind_id}"
             )
-        else:
+        if not weakness_id and not blind_id:
+            issues.append(f"intervention {intervention_id}: has no target")
+        if (
+            weakness is not None
+            and blind is not None
+            and blind.get("weakness_id") != weakness_id
+        ):
+            issues.append(
+                f"intervention {intervention_id}: weakness and blind spot targets do not match"
+            )
+        if weakness is not None:
+            if (
+                weakness.get("status") == "hypothesis"
+                and intervention.get("strategy_type") != "validation_experiment"
+            ):
+                issues.append(
+                    f"intervention {intervention_id}: hypothesis weakness must use "
+                    "a validation experiment first"
+                )
+            if weakness.get("status") in {"rejected", "retired"}:
+                issues.append(
+                    f"intervention {intervention_id}: targets a rejected or retired weakness"
+                )
+        if blind is not None:
             if (
                 blind.get("status") == "hypothesis"
                 and intervention.get("strategy_type") != "validation_experiment"
@@ -294,6 +380,7 @@ def main() -> int:
             ("new_evidence_ids", evidence, "evidence"),
             ("updated_claim_ids", claims, "claim"),
             ("updated_strength_ids", strengths, "strength"),
+            ("updated_weakness_ids", weaknesses, "weakness"),
             ("updated_blind_spot_ids", blind_spots, "blind spot"),
             ("updated_intervention_ids", interventions, "intervention"),
         ]
@@ -307,7 +394,9 @@ def main() -> int:
             )
 
     readiness = data.get("model_status", {}).get("diagnosis_readiness")
-    if readiness == "ready" and not (evidence and (claims or strengths or blind_spots)):
+    if readiness == "ready" and not (
+        evidence and (claims or strengths or weaknesses or blind_spots)
+    ):
         issues.append("model_status: ready diagnosis has no usable modeled evidence")
 
     if issues:

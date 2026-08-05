@@ -17,7 +17,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
     parser.add_argument("--language", default="zh-CN")
-    parser.add_argument("--scope", default="自我建模诊断与盲区干预")
+    parser.add_argument("--scope", default="自我建模、弱点发现与盲区干预")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument(
         "--consent",

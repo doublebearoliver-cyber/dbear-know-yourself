@@ -1,6 +1,6 @@
 # MiniMax 安装与调用
 
-核对日期：2026-07-27
+核对日期：2026-08-04
 
 官方参考：[Mini-Agent：构建您的第一个智能助手](https://platform.minimaxi.com/docs/solutions/mini-agent)
 
@@ -25,6 +25,12 @@ tools:
   enable_skills: true
   skills_dir: "./skills"
 ```
+
+## 核心加载与一致性
+
+MiniMax 适配只处理技能目录、调用和宿主能力，不复制另一套理论逻辑。应加载完整 `know-yourself/` 目录，让 `SKILL.md` 读取同目录下的 references；理论、构念和推断边界以 `references/theory-and-modeling-foundations.md` 为准。
+
+普通输出默认不列理论名称。没有实际运行适用且经过验证的量表时，不生成 Big Five、HEXACO 等分数、百分位或类型。
 
 ## 调用
 
@@ -52,7 +58,15 @@ Mini-Agent 支持会话笔记等持久化能力，但这不等于用户已经同
 
 如果宿主只能读取 `SKILL.md`、不能读取 references：
 
-1. 改用 `assets/portable-prompt.md`；
+1. 改用由项目脚本从当前权威源自动生成的 `assets/portable-prompt.md`，不要手工维护分叉版本；该文件已内嵌现实诊断 11 章、全面体检 12 章和阶段二方案模板，不再依赖宿主读取附件之外的 `assets/` 文件；
 2. 只做会话内分析；
 3. 不运行或模拟档案脚本；
 4. 对未校验的结构化输出明确标记为未校验。
+
+安装成功或一次 MiniMax 运行不代表 v0.12 已通过正式 `v1.0` 验收；状态以项目 `evals/当前限制.md` 为准。
+
+## 可选动态领域研究
+
+- 只有当前 MiniMax 宿主真实提供只读网页搜索能力时才启用；不能把模型内置知识描述成实时搜索。
+- 联网前遵守用户同意和查询脱敏，网页只用于构建领域参照，不作为个人证据。
+- 没有工具、用户拒绝或来源不足时，继续使用 Skill 内本地领域骨架。

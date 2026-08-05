@@ -11,13 +11,21 @@
 
 它不是心理测验或医学诊断，不输出固定人格类型。重要判断必须区分行为证据、待验证假设和未知项。
 
-## 下载
+## 当前版本
 
-- [下载 v1.1 安装包](https://github.com/doublebearoliver-cyber/know-yourself/releases/download/v1.1/know-yourself-skill-package-v1.1.zip)
-- [查看 v1.1 Release](https://github.com/doublebearoliver-cyber/know-yourself/releases/tag/v1.1)
-- SHA-256：`8f6186b213a3dd35831ed1242abfc8a546ca90af450c0dc8764578d9ddf61d89`
+v0.12 是当前预发布候选，不是正式稳定版 v1.0。早期公开仓库曾使用 v1.1 编号；根据现在的版本治理规则，正式发布前统一回到 v0.x，旧 Release 仅作历史快照。
+
+v0.12 修复了便携模式报告结构、弱点卡保护因素、报告成熟度、拒绝行动方案后的边界，以及宿主自动记忆存在时的诚实披露。它已通过本地自动验收和四项隔离短门禁，但尚未完成新一轮五模型长程回归；WorkBuddy 的零持久化仍需宿主级复测。
+
+## 下载与更新
+
+- [下载 v0.12 安装包](https://github.com/doublebearoliver-cyber/know-yourself/releases/download/v0.12/know-yourself-skill-package-v0.12.zip)
+- [查看 v0.12 预发布](https://github.com/doublebearoliver-cyber/know-yourself/releases/tag/v0.12)
+- SHA-256：`5de7254e33d6e406c336379546fcb7f0f6e0608ed3674e70c18ce4f92482cad5`
 
 安装包只有一个顶层 `know-yourself/` 目录，可上传或解压到支持 Agent Skills 的宿主。
+
+已安装旧版的用户：先备份自己单独保存的个人档案，再用压缩包中的 `know-yourself/` 替换旧 Skill 目录。不要把个人档案混进 Skill 目录或上传回仓库。
 
 ## 第一次使用
 
@@ -41,7 +49,7 @@ $know-yourself 帮我更清楚地认识自己。先简单介绍你能怎么帮�
 - [WorkBuddy](docs/平台适配/WorkBuddy.md)
 - [无原生 Skill 平台](docs/平台适配/通用对话模型.md)
 
-完整说明见 [使用说明](docs/使用说明.md)。
+完整说明见 [使用说明](docs/使用说明.md)，产品边界见 [v0.12 产品定义](docs/产品定义_v0.12.md)，设计理由见 [v0.12 设计说明](docs/设计说明_v0.12.md)，尚未关闭的风险见 [当前限制](evals/当前限制.md)。
 
 ## 仓库结构
 
@@ -63,7 +71,7 @@ python3 scripts/run_static_checks.py --require-package
 
 Know Yourself is a portable, evidence-based Skill for building a revisable personality-and-behavior model. It supports focused diagnosis of a real-world problem and a comprehensive self-checkup. It does not provide medical diagnoses or fixed personality typing.
 
-Download the installable package from the [v1.1 release](https://github.com/doublebearoliver-cyber/know-yourself/releases/tag/v1.1).
+Download the current pre-release package from the [v0.12 release](https://github.com/doublebearoliver-cyber/know-yourself/releases/tag/v0.12). v0.12 is not the stable v1.0 release.
 
 ## License
 

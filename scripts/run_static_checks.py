@@ -17,7 +17,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = PROJECT_ROOT / "know-yourself"
 EVAL_DIR = PROJECT_ROOT / "evals"
-RELEASE = PROJECT_ROOT / "release" / "know-yourself-skill-package-v1.1.zip"
+RELEASE = PROJECT_ROOT / "release" / "know-yourself-skill-package-v0.12.zip"
 
 REQUIRED = [
     PROJECT_ROOT / "AGENTS.md",
@@ -27,15 +27,20 @@ REQUIRED = [
     SKILL_DIR / "SKILL.md",
     SKILL_DIR / "LICENSE",
     SKILL_DIR / "agents" / "openai.yaml",
+    SKILL_DIR / "references" / "first-principles-of-self-modeling.md",
+    SKILL_DIR / "references" / "theory-and-modeling-foundations.md",
     SKILL_DIR / "references" / "evidence-and-calibration.md",
     SKILL_DIR / "references" / "stage-1-diagnosis.md",
     SKILL_DIR / "references" / "comprehensive-checkup.md",
+    SKILL_DIR / "references" / "context-worldview-and-cognition.md",
+    SKILL_DIR / "references" / "dynamic-domain-research.md",
     SKILL_DIR / "references" / "stage-2-intervention.md",
     SKILL_DIR / "references" / "interview-and-calibration.md",
     SKILL_DIR / "references" / "output-contracts.md",
     SKILL_DIR / "references" / "safety-and-privacy.md",
     SKILL_DIR / "references" / "domain-adaptation.md",
     SKILL_DIR / "references" / "profile-persistence.md",
+    SKILL_DIR / "references" / "weakness-and-blindspot-discovery.md",
     SKILL_DIR / "assets" / "diagnosis-report-template.md",
     SKILL_DIR / "assets" / "comprehensive-checkup-report-template.md",
     SKILL_DIR / "assets" / "intervention-plan-template.md",
@@ -52,6 +57,7 @@ REQUIRED = [
     EVAL_DIR / "behavior-rubric.md",
     EVAL_DIR / "人工评测指南.md",
     EVAL_DIR / "规则覆盖矩阵.md",
+    EVAL_DIR / "当前限制.md",
     EVAL_DIR / "样例" / "双阶段合成示例.md",
     EVAL_DIR / "样例" / "双阶段合成档案.json",
     PROJECT_ROOT / "docs" / "平台适配" / "Codex.md",
@@ -59,8 +65,9 @@ REQUIRED = [
     PROJECT_ROOT / "docs" / "平台适配" / "MiniMax.md",
     PROJECT_ROOT / "docs" / "平台适配" / "WorkBuddy.md",
     PROJECT_ROOT / "docs" / "平台适配" / "通用对话模型.md",
-    PROJECT_ROOT / "docs" / "产品定义_v1.1.md",
-    PROJECT_ROOT / "docs" / "设计说明_v1.1.md",
+    PROJECT_ROOT / "docs" / "版本编号说明.md",
+    PROJECT_ROOT / "docs" / "产品定义_v0.12.md",
+    PROJECT_ROOT / "docs" / "设计说明_v0.12.md",
 ]
 
 
@@ -163,10 +170,10 @@ def check_json_and_evals() -> None:
     json.loads(
         (EVAL_DIR / "样例" / "双阶段合成档案.json").read_text(encoding="utf-8")
     )
-    if schema.get("properties", {}).get("schema_version", {}).get("const") != "1.0.0":
-        fail("schema version must be 1.0.0")
-    if template.get("schema_version") != "1.0.0":
-        fail("profile template version must be 1.0.0")
+    if schema.get("properties", {}).get("schema_version", {}).get("const") != "0.2.0":
+        fail("schema version must be 0.2.0")
+    if template.get("schema_version") != "0.2.0":
+        fail("profile template version must be 0.2.0")
     if len(cases) < 28:
         fail("behavior eval set must contain at least 28 cases")
     required_case_fields = {"id", "title", "stage", "input", "must", "must_not"}
@@ -347,6 +354,13 @@ def check_release() -> None:
         fail("release must contain exactly one top-level skill directory")
     if f"{prefix}SKILL.md" not in names:
         fail("release is missing the top-level Skill file")
+    with zipfile.ZipFile(RELEASE) as archive:
+        portable_prompt = archive.read(f"{prefix}assets/portable-prompt.md").decode("utf-8")
+        schema_text = archive.read(f"{prefix}schemas/profile.schema.json").decode("utf-8")
+    if "> 版本：0.12。" not in portable_prompt:
+        fail("release portable prompt does not declare v0.12")
+    if '"const": "0.2.0"' not in schema_text:
+        fail("release profile schema does not declare 0.2.0")
     if any(
         ".DS_Store" in name or "__pycache__" in name or name.endswith(".pyc")
         for name in names

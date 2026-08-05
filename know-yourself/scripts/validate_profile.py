@@ -31,6 +31,11 @@ def validate(value: Any, schema: dict[str, Any], path: str = "$") -> list[str]:
     elif isinstance(expected, str) and not type_matches(value, expected):
         return [f"{path}: expected {expected}, got {type(value).__name__}"]
 
+    if "anyOf" in schema:
+        option_errors = [validate(value, option, path) for option in schema["anyOf"]]
+        if all(result for result in option_errors):
+            errors.append(f"{path}: value does not match any allowed schema")
+
     if "const" in schema and value != schema["const"]:
         errors.append(f"{path}: expected constant {schema['const']!r}")
     if "enum" in schema and value not in schema["enum"]:

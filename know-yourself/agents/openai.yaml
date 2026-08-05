@@ -1,6 +1,6 @@
 interface:
   display_name: "知己而行｜自我建模"
-  short_description: "现实问题诊断或全面自我体检，用行为证据看见优势与盲区"
+  short_description: "现实问题诊断或全面体检，用行为证据梳理三观、优势与认知盲区"
   default_prompt: "使用 $know-yourself 帮我更清楚地认识自己。先简单介绍你能怎么帮助我，并引导我选择合适的开始方式。"
 
 policy:

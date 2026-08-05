@@ -16,6 +16,7 @@
     "claims",
     "evidence",
     "strengths",
+    "weaknesses",
     "blind_spots",
     "contradictions",
     "interventions",
@@ -25,7 +26,7 @@
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "1.0.0"
+      "const": "0.2.0"
     },
     "profile_id": {
       "type": "string",
@@ -158,7 +159,13 @@
             "type": "string",
             "enum": [
               "value",
+              "need",
               "motivation",
+              "goal",
+              "self_efficacy",
+              "ability",
+              "relationship_pattern",
+              "narrative_identity",
               "risk",
               "responsibility",
               "decision_pattern",
@@ -199,6 +206,7 @@
             "enum": [
               "stable",
               "contextual",
+              "stage_bound",
               "temporary",
               "unknown"
             ]
@@ -262,6 +270,8 @@
           "challenges_claim_ids",
           "supports_strength_ids",
           "challenges_strength_ids",
+          "supports_weakness_ids",
+          "challenges_weakness_ids",
           "supports_blind_spot_ids",
           "challenges_blind_spot_ids"
         ],
@@ -286,11 +296,15 @@
             "type": "string",
             "enum": [
               "self_rating",
+              "subjective_experience",
+              "stated_motive",
+              "task_self_efficacy",
               "stated_preference",
               "scenario_choice",
               "high_cost_tradeoff",
               "past_behavior",
               "repeated_behavior",
+              "task_performance",
               "observed_outcome",
               "external_feedback",
               "prediction",
@@ -337,6 +351,20 @@
             "uniqueItems": true
           },
           "challenges_strength_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "supports_weakness_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "challenges_weakness_ids": {
             "type": "array",
             "items": {
               "type": "string"
@@ -447,6 +475,194 @@
         }
       }
     },
+    "weaknesses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "hypothesis",
+          "scope",
+          "weakness_type",
+          "blind_spot_status",
+          "mechanism_category",
+          "status",
+          "evidence_confidence",
+          "priority",
+          "impact_severity",
+          "supporting_evidence_ids",
+          "counter_evidence_ids",
+          "alternative_explanations",
+          "manifestations",
+          "impact",
+          "trigger_conditions",
+          "protective_factors",
+          "user_awareness",
+          "handling_direction"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hypothesis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "weakness_type": {
+            "type": "string",
+            "enum": [
+              "cognitive_blind_spot",
+              "behavior_pattern",
+              "capability_gap",
+              "decision_defect",
+              "strength_overuse",
+              "value_side_effect",
+              "goal_metric_mismatch",
+              "attention_energy_pattern",
+              "other"
+            ]
+          },
+          "blind_spot_status": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "candidate",
+              "not_blind_spot",
+              "unknown"
+            ]
+          },
+          "mechanism_category": {
+            "type": "string",
+            "enum": [
+              "value_conflict",
+              "knowledge_gap",
+              "skill_gap",
+              "process_defect",
+              "incentive_mismatch",
+              "capacity_constraint",
+              "calibration_error",
+              "strategy_ambiguity",
+              "situational_avoidance",
+              "strength_overuse",
+              "goal_metric_mismatch",
+              "attention_allocation",
+              "unknown"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "hypothesis",
+              "supported",
+              "contested",
+              "user_confirmed",
+              "rejected",
+              "retired"
+            ]
+          },
+          "evidence_confidence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "P0",
+              "P1",
+              "P2"
+            ]
+          },
+          "impact_severity": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "supporting_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "counter_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "alternative_explanations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "manifestations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "impact": {
+            "type": "string"
+          },
+          "trigger_conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "protective_factors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "user_awareness": {
+            "type": "string",
+            "enum": [
+              "unseen",
+              "underestimated",
+              "aware",
+              "uncertain",
+              "not_asked"
+            ]
+          },
+          "handling_direction": {
+            "type": "string",
+            "enum": [
+              "change",
+              "train",
+              "compensate",
+              "avoid",
+              "delegate",
+              "process_rule",
+              "validate"
+            ]
+          }
+        }
+      }
+    },
     "blind_spots": {
       "type": "array",
       "items": {
@@ -454,6 +670,7 @@
         "additionalProperties": false,
         "required": [
           "id",
+          "weakness_id",
           "title",
           "hypothesis",
           "scope",
@@ -472,6 +689,10 @@
         ],
         "properties": {
           "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "weakness_id": {
             "type": "string",
             "minLength": 1
           },
@@ -531,10 +752,9 @@
           "priority": {
             "type": "string",
             "enum": [
-              "later",
-              "monitor",
-              "next",
-              "now"
+              "P0",
+              "P1",
+              "P2"
             ]
           },
           "supporting_evidence_ids": {
@@ -643,6 +863,7 @@
         "additionalProperties": false,
         "required": [
           "id",
+          "weakness_id",
           "blind_spot_id",
           "objective",
           "strategy_type",
@@ -669,8 +890,18 @@
             "type": "string",
             "minLength": 1
           },
+          "weakness_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
           "blind_spot_id": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "minLength": 1
           },
           "objective": {
@@ -778,7 +1009,23 @@
               "null"
             ]
           }
-        }
+        },
+        "anyOf": [
+          {
+            "properties": {
+              "weakness_id": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "properties": {
+              "blind_spot_id": {
+                "type": "string"
+              }
+            }
+          }
+        ]
       }
     },
     "open_questions": {
@@ -799,6 +1046,7 @@
           "new_evidence_ids",
           "updated_claim_ids",
           "updated_strength_ids",
+          "updated_weakness_ids",
           "updated_blind_spot_ids",
           "updated_intervention_ids",
           "summary"
@@ -830,6 +1078,13 @@
             "uniqueItems": true
           },
           "updated_strength_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "updated_weakness_ids": {
             "type": "array",
             "items": {
               "type": "string"

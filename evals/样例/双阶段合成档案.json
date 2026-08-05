@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "0.2.0",
   "profile_id": "profile-synthetic-eval",
   "created_at": "2026-07-27T00:00:00+00:00",
   "updated_at": "2026-07-27T00:00:00+00:00",
@@ -63,6 +63,10 @@
       "challenges_claim_ids": [],
       "supports_strength_ids": [],
       "challenges_strength_ids": [],
+      "supports_weakness_ids": [
+        "weakness-001"
+      ],
+      "challenges_weakness_ids": [],
       "supports_blind_spot_ids": [
         "blind-001"
       ],
@@ -81,6 +85,10 @@
       "challenges_claim_ids": [],
       "supports_strength_ids": [],
       "challenges_strength_ids": [],
+      "supports_weakness_ids": [
+        "weakness-001"
+      ],
+      "challenges_weakness_ids": [],
       "supports_blind_spot_ids": [
         "blind-001"
       ],
@@ -101,6 +109,8 @@
         "strength-001"
       ],
       "challenges_strength_ids": [],
+      "supports_weakness_ids": [],
+      "challenges_weakness_ids": [],
       "supports_blind_spot_ids": [],
       "challenges_blind_spot_ids": []
     }
@@ -126,9 +136,47 @@
       ]
     }
   ],
+  "weaknesses": [
+    {
+      "id": "weakness-001",
+      "title": "探索持续侵占主项目验证",
+      "hypothesis": "缺少项目进入与替换规则，使新机会线索反复占用原本用于用户验证的资源。",
+      "scope": "过去六个月的个人项目",
+      "weakness_type": "decision_defect",
+      "blind_spot_status": "confirmed",
+      "mechanism_category": "process_defect",
+      "status": "supported",
+      "evidence_confidence": "high",
+      "priority": "P0",
+      "impact_severity": "high",
+      "supporting_evidence_ids": [
+        "evidence-001",
+        "evidence-002"
+      ],
+      "counter_evidence_ids": [],
+      "alternative_explanations": [
+        "主项目可能缺少真实需求",
+        "用户可能缺少用户验证方法"
+      ],
+      "manifestations": [
+        "新项目在系统设计阶段快速推进",
+        "原项目的用户访谈被推迟"
+      ],
+      "impact": "分散资源并延迟付费验证。",
+      "trigger_conditions": [
+        "主项目进入高不确定的用户验证阶段"
+      ],
+      "protective_factors": [
+        "用户在目标和边界明确时能够稳定推进复杂交付"
+      ],
+      "user_awareness": "underestimated",
+      "handling_direction": "process_rule"
+    }
+  ],
   "blind_spots": [
     {
       "id": "blind-001",
+      "weakness_id": "weakness-001",
       "title": "把新机会线索当成值得正式投入的证据",
       "hypothesis": "缺少项目进入与替换规则，使探索持续侵占主项目验证。",
       "scope": "过去六个月的个人项目",
@@ -136,7 +184,7 @@
       "status": "supported",
       "confidence": 0.76,
       "severity": "high",
-      "priority": "now",
+      "priority": "P0",
       "supporting_evidence_ids": [
         "evidence-001",
         "evidence-002"
@@ -160,6 +208,7 @@
   "interventions": [
     {
       "id": "intervention-001",
+      "weakness_id": "weakness-001",
       "blind_spot_id": "blind-001",
       "objective": "在保留探索空间的同时完成主项目付费验证。",
       "strategy_type": "process_rule",
@@ -215,6 +264,9 @@
       ],
       "updated_strength_ids": [
         "strength-001"
+      ],
+      "updated_weakness_ids": [
+        "weakness-001"
       ],
       "updated_blind_spot_ids": [
         "blind-001"
