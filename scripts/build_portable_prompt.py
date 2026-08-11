@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-SKILL_DIR = PROJECT_ROOT / "know-yourself"
+SKILL_DIR = PROJECT_ROOT / "dbear-know-yourself"
 DEFAULT_OUTPUT = SKILL_DIR / "assets" / "portable-prompt.md"
 REFERENCE_FILES = [
     "first-principles-of-self-modeling.md",

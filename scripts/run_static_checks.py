@@ -15,9 +15,9 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-SKILL_DIR = PROJECT_ROOT / "know-yourself"
+SKILL_DIR = PROJECT_ROOT / "dbear-know-yourself"
 EVAL_DIR = PROJECT_ROOT / "evals"
-RELEASE = PROJECT_ROOT / "release" / "know-yourself-skill-package-v0.12.zip"
+RELEASE = PROJECT_ROOT / "release" / "dbear-know-yourself-skill-package-v0.12.zip"
 
 REQUIRED = [
     PROJECT_ROOT / "AGENTS.md",
@@ -136,7 +136,7 @@ def check_skill() -> None:
     )
     if "allow_implicit_invocation: false" not in openai_yaml:
         fail("sensitive workflow must keep implicit invocation disabled in Codex")
-    if "$know-yourself" not in openai_yaml:
+    if "$dbear-know-yourself" not in openai_yaml:
         fail("openai.yaml default prompt must mention the skill")
     if "引导我选择合适的开始方式" not in openai_yaml:
         fail("openai.yaml must use the first-time universal entry prompt")
@@ -349,7 +349,7 @@ def check_release() -> None:
 
     with zipfile.ZipFile(RELEASE) as archive:
         names = archive.namelist()
-    prefix = "know-yourself/"
+    prefix = "dbear-know-yourself/"
     if not names or any(not name.startswith(prefix) for name in names):
         fail("release must contain exactly one top-level skill directory")
     if f"{prefix}SKILL.md" not in names:

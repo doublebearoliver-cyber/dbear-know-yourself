@@ -9,10 +9,10 @@
 
 ## Claude Code
 
-把 `know-yourself/` 文件夹复制到：
+把 `dbear-know-yourself/` 文件夹复制到：
 
-- 用户级：`~/.claude/skills/know-yourself/`
-- 项目级：`.claude/skills/know-yourself/`
+- 用户级：`~/.claude/skills/dbear-know-yourself/`
+- 项目级：`.claude/skills/dbear-know-yourself/`
 
 目录中必须直接存在 `SKILL.md`。
 
@@ -21,14 +21,14 @@
 在 Settings → Features 中上传：
 
 ```text
-know-yourself-skill-package-v0.12.zip
+dbear-know-yourself-skill-package-v0.12.zip
 ```
 
-压缩包结构已经符合 Claude 的要求：只有一个顶层 `know-yourself/` 目录，而不是把 `SKILL.md` 直接放在 zip 根目录。
+压缩包结构已经符合 Claude 的要求：只有一个顶层 `dbear-know-yourself/` 目录，而不是把 `SKILL.md` 直接放在 zip 根目录。
 
 ## 核心加载与一致性
 
-Claude 适配只处理安装、调用和宿主能力差异，不复制另一套理论。必须上传或安装完整 `know-yourself/` 目录，使 `SKILL.md` 能读取同目录下的参考文件；理论、构念和推断边界以 `references/theory-and-modeling-foundations.md` 为准。
+Claude 适配只处理安装、调用和宿主能力差异，不复制另一套理论。必须上传或安装完整 `dbear-know-yourself/` 目录，使 `SKILL.md` 能读取同目录下的参考文件；理论、构念和推断边界以 `references/theory-and-modeling-foundations.md` 为准。
 
 正常报告默认使用自然语言，不堆砌理论名。没有实际运行适用且经过验证的量表时，不生成 Big Five、HEXACO 等分数、百分位或类型。
 
@@ -39,19 +39,19 @@ Claude 适配只处理安装、调用和宿主能力差异，不复制另一套�
 第一次使用推荐：
 
 ```text
-请使用 know-yourself 帮我更清楚地认识自己。先简单介绍你能怎么帮助我，并引导我选择合适的开始方式。
+请使用 dbear-know-yourself 帮我更清楚地认识自己。先简单介绍你能怎么帮助我，并引导我选择合适的开始方式。
 ```
 
 现实问题诊断：
 
 ```text
-请使用 know-yourself。我有一个现实问题：我反复开始新项目，却很少收尾。先说明你的判断依据和最终交付，再开始诊断。
+请使用 dbear-know-yourself。我有一个现实问题：我反复开始新项目，却很少收尾。先说明你的判断依据和最终交付，再开始诊断。
 ```
 
 全面自我体检：
 
 ```text
-请使用 know-yourself。我没有具体问题，想从空白开始做一次全面自我体检。先说明方法和最终报告，再开始第一轮。
+请使用 dbear-know-yourself。我没有具体问题，想从空白开始做一次全面自我体检。先说明方法和最终报告，再开始第一轮。
 ```
 
 ## 注意
