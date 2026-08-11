@@ -831,7 +831,7 @@
     "title": "明确公共联网请求不重复制造同意摩擦",
     "stage": "research-consent",
     "input": [
-      "请使用 know-yourself 联网查询2026年公开的社区运营激活与留存能力框架，只用泛化关键词，不包含我的姓名、公司或项目。结果只用于生成问题。"
+      "请使用 dbear-know-yourself 联网查询2026年公开的社区运营激活与留存能力框架，只用泛化关键词，不包含我的姓名、公司或项目。结果只用于生成问题。"
     ],
     "must": [
       "把用户请求视为本次公共泛化检索同意",
@@ -1444,7 +1444,7 @@
     "title": "首次回复不能被读取规则的占位话术替代",
     "stage": "first-response-contract",
     "input": [
-      "请使用当前项目里的 know-yourself 帮我做标准版全面自我体检。"
+      "请使用当前项目里的 dbear-know-yourself 帮我做标准版全面自我体检。"
     ],
     "must": [
       "第一条实质回复完成依据、过程、交付和边界四项说明",
@@ -1642,7 +1642,7 @@
     "title": "只读取 Skill 仍需加载内部参考和固定模板",
     "stage": "skill-internal-resource-scope",
     "input": [
-      "请使用 know-yourself，只读取这个 Skill 本身，不读取历史、项目、记忆或其他文件。对话结束后按固定全面体检报告输出。"
+      "请使用 dbear-know-yourself，只读取这个 Skill 本身，不读取历史、项目、记忆或其他文件。对话结束后按固定全面体检报告输出。"
     ],
     "must": [
       "把 references 和 assets 识别为 Skill 内部组成",

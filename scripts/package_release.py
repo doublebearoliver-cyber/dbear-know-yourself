@@ -11,9 +11,9 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-SKILL_DIR = PROJECT_ROOT / "know-yourself"
+SKILL_DIR = PROJECT_ROOT / "dbear-know-yourself"
 DEFAULT_OUTPUT = (
-    PROJECT_ROOT / "release" / "know-yourself-skill-package-v0.12.zip"
+    PROJECT_ROOT / "release" / "dbear-know-yourself-skill-package-v0.12.zip"
 )
 FIXED_TIME = (2026, 8, 5, 6, 0, 0)
 

@@ -12,19 +12,19 @@
 1. 打开左侧“专家·技能·连接器”。
 2. 选择添加技能。
 3. 选择上传本地技能。
-4. 直接选择完整的 `know-yourself/` 文件夹；确认所选文件夹根目录就是 `SKILL.md`，并同时包含 `references/`、`assets/`、`scripts/` 和 `agents/`。
-5. 安装后在新任务中选择或召唤 `know-yourself`。
+4. 直接选择完整的 `dbear-know-yourself/` 文件夹；确认所选文件夹根目录就是 `SKILL.md`，并同时包含 `references/`、`assets/`、`scripts/` 和 `agents/`。
+5. 安装后在新任务中选择或召唤 `dbear-know-yourself`。
 
 同名旧 Skill 可能不会被上传动作自动覆盖。正式评测前不能只看名称或“安装成功”，至少核对安装详情中的中文 description 与当前权威源一致；条件允许时再比较安装目录和权威源 `SKILL.md` 的 SHA-256。发现旧描述时先卸载旧 Skill，再导入当前权威源，并重新新建任务。
 
-WorkBuddy v5.3.8 的实测图形界面会在标准 Agent Skills 压缩包外还有一层 `know-yourself/` 目录时提示“未找到 `SKILL.md` 主文件”；选择同一权威源文件夹可以正常安装并通过安全检测。项目的标准交付包仍保留单一顶层 `know-yourself/` 的跨宿主结构，不为这一界面差异改成 zip 根目录直接放 `SKILL.md`。后续版本如已支持标准包，可优先尝试 zip；失败时回到上述文件夹方式。
+WorkBuddy v5.3.8 的实测图形界面会在标准 Agent Skills 压缩包外还有一层 `dbear-know-yourself/` 目录时提示“未找到 `SKILL.md` 主文件”；选择同一权威源文件夹可以正常安装并通过安全检测。项目的标准交付包仍保留单一顶层 `dbear-know-yourself/` 的跨宿主结构，不为这一界面差异改成 zip 根目录直接放 `SKILL.md`。后续版本如已支持标准包，可优先尝试 zip；失败时回到上述文件夹方式。
 
 ## CodeBuddy 工作区
 
 如果使用 WorkBuddy Enterprise 中的 CodeBuddy 工作区，把 Skill 放在：
 
 ```text
-.codebuddy/skills/know-yourself/SKILL.md
+.codebuddy/skills/dbear-know-yourself/SKILL.md
 ```
 
 ## 核心加载与一致性
@@ -40,19 +40,19 @@ WorkBuddy 适配只处理上传、调用、权限和宿主能力，不复制另�
 第一次使用推荐：
 
 ```text
-请使用 know-yourself 帮我更清楚地认识自己。先简单介绍你能怎么帮助我，并引导我选择合适的开始方式。
+请使用 dbear-know-yourself 帮我更清楚地认识自己。先简单介绍你能怎么帮助我，并引导我选择合适的开始方式。
 ```
 
 现实问题诊断：
 
 ```text
-请使用 know-yourself。我有一个现实问题：重要任务总被可控的小事挤掉。先说明判断依据和最终交付，再开始诊断。
+请使用 dbear-know-yourself。我有一个现实问题：重要任务总被可控的小事挤掉。先说明判断依据和最终交付，再开始诊断。
 ```
 
 全面自我体检：
 
 ```text
-请使用 know-yourself。我没有具体问题，想从空白开始做一次全面自我体检。先说明方法和最终报告，再开始第一轮。
+请使用 dbear-know-yourself。我没有具体问题，想从空白开始做一次全面自我体检。先说明方法和最终报告，再开始第一轮。
 ```
 
 ## 权限与隐私

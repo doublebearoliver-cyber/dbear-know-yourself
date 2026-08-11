@@ -2,11 +2,11 @@
 
 ## 项目定位
 
-本仓库只维护跨平台自我建模 Skill `know-yourself`。品牌名为“知己而行”，技术标识固定为 `know-yourself`。
+本仓库只维护跨平台自我建模 Skill `dbear-know-yourself`。品牌名为“知己而行”，技术标识固定为 `dbear-know-yourself`。
 
 ## 权威源与目录
 
-- `know-yourself/`：可安装 Skill 权威源。
+- `dbear-know-yourself/`：可安装 Skill 权威源。
 - `docs/`：使用、产品设计与平台适配说明。
 - `evals/`：触发、行为与人工评测。
 - `scripts/`：便携提示词生成、静态检查与打包。
@@ -25,7 +25,7 @@
 
 ## 修改与发布
 
-1. 修改 `know-yourself/` 或相关文档、评测与脚本。
+1. 修改 `dbear-know-yourself/` 或相关文档、评测与脚本。
 2. 运行 `python3 scripts/build_portable_prompt.py`。
 3. 运行 `python3 scripts/run_static_checks.py`。
 4. 运行 `python3 scripts/package_release.py`。
